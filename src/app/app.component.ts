@@ -7,7 +7,7 @@ import './training';
 @Component({
   imports: [DatePipe, FormsModule],
   selector: 'app-root',
-  styleUrls: ['./app.component.scss', './tour-sections.scss'],
+  styleUrls: ['./app.component.scss', './tour-sections.scss', './travel-cards.scss'],
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnDestroy {
@@ -39,6 +39,60 @@ export class AppComponent implements OnDestroy {
       title: 'Лояльные цены',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
       icon: '/advantage-price.svg',
+    },
+  ];
+
+  protected readonly popularTours = [
+    {
+      id: 1,
+      image: '/popular-tour-1.jpg',
+      title: 'Озеро возле гор',
+      description: 'романтическое приключение',
+      rating: '4.9',
+      price: 480,
+    },
+    {
+      id: 2,
+      image: '/popular-tour-2.jpg',
+      title: 'Ночь в горах',
+      description: 'в компании друзей',
+      rating: '4.5',
+      price: 500,
+    },
+    {
+      id: 3,
+      image: '/popular-tour-3.jpg',
+      title: 'Растяжка в горах',
+      description: 'для тех, кто заботится о себе',
+      rating: '5.0',
+      price: 230,
+    },
+  ];
+
+  protected readonly blogPosts = [
+    {
+      id: 1,
+      image: '/blog-1.jpg',
+      title: 'Красивая Италия, какая она в реальности?',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+    },
+    {
+      id: 2,
+      image: '/blog-2.jpg',
+      title: 'Долой сомнения! Весь мир открыт для вас!',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации ... независимые способы реализации соответствующих...',
+    },
+    {
+      id: 3,
+      image: '/blog-3.jpg',
+      title: 'Как подготовиться к путешествию в одиночку?',
+      description: 'Для современного мира базовый вектор развития предполагает.',
+    },
+    {
+      id: 4,
+      image: '/blog-4.jpg',
+      title: 'Индия ... летим?',
+      description: 'Для современного мира базовый.',
     },
   ];
 

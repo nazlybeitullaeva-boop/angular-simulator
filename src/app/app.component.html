@@ -120,4 +120,53 @@
       </div>
     </div>
   </section>
+  <section id="price" class="popular-section">
+    <div class="container">
+      <p class="section-label">по версии отдыхающих</p>
+      <h2>Популярные направления</h2>
+
+      <div class="popular-tours">
+        @for (tour of popularTours; track tour.id) {
+          <article class="tour-card">
+            <img class="tour-card__image" [src]="tour.image" [alt]="tour.title">
+            <div class="tour-card__rating"><span aria-hidden="true">★</span> {{ tour.rating }}</div>
+            <div class="tour-card__info">
+              <div>
+                <h3>{{ tour.title }}</h3>
+                <p>{{ tour.description }}</p>
+              </div>
+              <span class="tour-card__price">{{ tour.price }} $</span>
+            </div>
+          </article>
+        }
+      </div>
+
+      <button class="section-button" type="button">Рейтинг направлений</button>
+    </div>
+  </section>
+
+  <section id="blog" class="blog-section">
+    <div class="container">
+      <p class="section-label">делимся впечатлениями</p>
+      <h2>Блог о путешествиях</h2>
+
+      <div class="blog-posts">
+        @for (post of blogPosts; track post.id) {
+          <article class="blog-card">
+            <img class="blog-card__image" [src]="post.image" [alt]="post.title">
+            <div class="blog-card__content">
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.description }}</p>
+              <div class="blog-card__footer">
+                <time datetime="2023-04-01">01/04/2023</time>
+                <button class="blog-card__link" type="button">читать статью</button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <button class="section-button" type="button">Другие материалы</button>
+    </div>
+  </section>
 }
