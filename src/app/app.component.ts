@@ -1,16 +1,20 @@
-import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, signal } from '@angular/core';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
+import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { isColor } from '../enums/Color';
+import { MessageType } from '../enums/MessageType';
+import { MessageService } from './message.service';
 import './training';
 
 @Component({
-  imports: [DatePipe, FormsModule],
+  imports: [DatePipe, FormsModule, NgTemplateOutlet],
   selector: 'app-root',
-  styleUrls: ['./app.component.scss', './tour-sections.scss', './travel-cards.scss'],
+  styleUrls: ['./app.component.scss', './tour-sections.scss', './travel-cards.scss', './toast.scss'],
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnDestroy {
+  protected readonly messageService = inject(MessageService);
+  protected readonly MessageType = MessageType;
   protected readonly companyName = 'РУМТИБЕТ';
   protected readonly currentTime = signal(new Date());
   protected readonly isLoading = signal(true);
