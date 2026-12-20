@@ -186,4 +186,81 @@
       <button class="section-button" type="button">Другие материалы</button>
     </div>
   </section>
+
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <p class="section-label">фото-отчет</p>
+      <h2>Делимся впечатлениями</h2>
+
+      <div class="gallery">
+        @for (photo of galleryPhotos; track photo.id) {
+          <div class="gallery__photo" [class.gallery__photo--wide]="photo.wide">
+            <img [src]="photo.image" [alt]="photo.alt">
+          </div>
+        }
+      </div>
+
+      <button class="section-button" type="button">Наш pinterest</button>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <section class="newsletter">
+        <div>
+          <p class="section-label">актуально</p>
+          <h2>Получайте полезные рассылки о путешествиях</h2>
+        </div>
+        <form class="newsletter__form">
+          <label for="newsletter-email">Введите e-mail адрес</label>
+          <div class="newsletter__fields">
+            <input id="newsletter-email" name="email" type="email" placeholder="name@domain.com">
+            <button class="section-button" type="button">Подписаться на новости</button>
+          </div>
+          <p>Подписываясь на новости, вы автоматически соглашаетесь с условиями<br class="newsletter__break"> обработки персональных данных и правилами рекламных рассылок</p>
+        </form>
+      </section>
+
+      <div class="footer-content">
+        <div class="footer-company">
+          <h2>Компания «РумТибет»</h2>
+          <p>Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney.</p>
+          <div class="footer-company__contacts">
+            <a href="mailto:info@domain.com">info@domain.com</a>
+            <a href="tel:+71234567890">+7 (123) 456-78-90</a>
+          </div>
+          <img class="footer-company__socials" src="/footer-socials.svg" alt="Telegram, ВКонтакте, Pinterest, Skype" width="176" height="32">
+        </div>
+
+        <div>
+          <h2>Наши услуги</h2>
+          <ul class="footer-links">
+            <li>Прогулки в горы летом</li>
+            <li>Зимние походы в горы</li>
+            <li>Посещение храмов в горах</li>
+            <li>Экстремальные виды туризма</li>
+            <li>Походы в джунглях Амазонии</li>
+            <li>Поездка в Африку</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Важно для путешествий</h2>
+          <ul class="footer-links">
+            <li>Как собрать в долгий поход?</li>
+            <li>Жизненно важные предметы для похода</li>
+            <li>Медицинская страховка, гарантии безопасности</li>
+            <li>Если вы врач — загляните сюда</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom__content">
+        <p>ИП Константинопольский К.К., 2023</p>
+        <p class="footer-bottom__policy">Политика обработки персональных данных</p>
+      </div>
+    </div>
+  </footer>
 }

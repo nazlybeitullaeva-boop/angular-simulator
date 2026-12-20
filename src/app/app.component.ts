@@ -10,7 +10,14 @@ import './training';
 @Component({
   imports: [DatePipe, FormsModule, NgTemplateOutlet],
   selector: 'app-root',
-  styleUrls: ['./app.component.scss', './tour-sections.scss', './travel-cards.scss', './toast.scss'],
+  styleUrls: [
+    './app.component.scss',
+    './tour-sections.scss',
+    './travel-cards.scss',
+    './toast.scss',
+    './gallery.scss',
+    './footer.scss',
+  ],
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnDestroy {
@@ -99,6 +106,15 @@ export class AppComponent implements OnDestroy {
       title: 'Индия ... летим?',
       description: 'Для современного мира базовый.',
     },
+  ];
+
+  protected readonly galleryPhotos = [
+    { id: 1, image: '/gallery-1.jpg', alt: 'Путешественники и воздушные шары', wide: true },
+    { id: 2, image: '/gallery-2.jpg', alt: 'Карта и принадлежности для путешествия', wide: false },
+    { id: 3, image: '/gallery-3.jpg', alt: 'Вид на побережье Дубая', wide: false },
+    { id: 4, image: '/gallery-4.jpg', alt: 'Лодки у морского берега', wide: false },
+    { id: 5, image: '/gallery-5.jpg', alt: 'Турист над горным каньоном', wide: true },
+    { id: 6, image: '/gallery-6.jpg', alt: 'Блокнот, фотоаппарат и карта', wide: false },
   ];
 
   private readonly timerId: ReturnType<typeof setInterval>;
