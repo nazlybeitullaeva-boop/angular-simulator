@@ -3,6 +3,7 @@ import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { isColor } from '../enums/Color';
 import { MessageType } from '../enums/MessageType';
+import { LocalStorageService } from './local-storage.service';
 import { MessageService } from './message.service';
 import './training';
 
@@ -102,6 +103,7 @@ export class AppComponent implements OnDestroy {
 
   private readonly timerId: ReturnType<typeof setInterval>;
   private readonly loadingTimeoutId: ReturnType<typeof setTimeout>;
+  private readonly localStorageService = inject(LocalStorageService);
 
   public constructor() {
     this.countVisit();
@@ -144,13 +146,13 @@ export class AppComponent implements OnDestroy {
   }
 
   private countVisit(): void {
-    const savedCount = localStorage.getItem('visitCount');
-    const nextCount = Number(savedCount ?? '0') + 1;
-    localStorage.setItem('visitCount', String(nextCount));
+    const savedCount = this.localStorageService.get<number>('visitCount');
+    const nextCount = Number(savedCount ?? 0) + 1;
+    this.localStorageService.set('visitCount', nextCount);
   }
 
   private saveLastVisit(): void {
     const now = new Date().toISOString();
-    localStorage.setItem('lastVisit', now);
+    this.localStorageService.set('lastVisit', now);
   }
 }
