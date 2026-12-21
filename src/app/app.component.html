@@ -1,3 +1,20 @@
+<ng-template #messageTemplate let-message="message">
+  <div class="toast" [attr.role]="message.type === MessageType.Error || message.type === MessageType.Warn ? 'alert' : 'status'">
+    <span class="toast__icon" aria-hidden="true">✉</span>
+    <div class="toast__content">
+      <strong>{{ message.type }}</strong>
+      <p>{{ message.text }}</p>
+    </div>
+    <button class="toast__close" type="button" aria-label="Закрыть уведомление" (click)="messageService.closeMessage(message.id)">×</button>
+  </div>
+</ng-template>
+
+<div class="toast-list">
+  @for (message of messageService.allMessages; track message.id) {
+    <ng-container *ngTemplateOutlet="messageTemplate; context: { message: message }"></ng-container>
+  }
+</div>
+
 @if (isLoading()) {
   <div class="page-loader" role="status" aria-label="Загрузка страницы">
     <span class="loading-icon" aria-hidden="true"></span>
@@ -15,7 +32,7 @@
         <a href="#contacts">Контакты</a>
       </nav>
       <div class="header-actions">
-        <button class="consultation" type="button">Консультация</button>
+        <button class="consultation" type="button" (click)="messageService.addMessage('Вы выбрали консультацию', MessageType.Info)">Консультация</button>
         <div class="header-tools">
           @if (showTimer) {
             <time class="header-time" [attr.datetime]="currentTime().toISOString()">
@@ -64,7 +81,7 @@
           </select>
           <small id="participants-hint">выберите из списка</small>
         </div>
-        <button class="search-button" type="button" [disabled]="isSearchDisabled()">Найти программу</button>
+        <button class="search-button" type="button" [disabled]="isSearchDisabled()" (click)="messageService.addMessage('Параметры тура заполнены', MessageType.Success)">Найти программу</button>
       </form>
       <div class="live-input">
         <input id="liveText" name="liveText" type="text" [(ngModel)]="liveText" placeholder="Введите текст" aria-label="Введите текст">
@@ -109,7 +126,7 @@
           }
         </ul>
 
-        <button class="section-button" type="button">Стоимость программ</button>
+        <button class="section-button" type="button" (click)="messageService.addMessage('Выберите параметры тура, чтобы узнать стоимость', MessageType.Warn)">Стоимость программ</button>
       </div>
 
       <div class="program-photos">
@@ -118,6 +135,55 @@
         <img src="/program-snow.png" alt="Путешествие по заснеженным горам">
         <img src="/program-valley.png" alt="Горная долина">
       </div>
+    </div>
+  </section>
+  <section id="price" class="popular-section">
+    <div class="container">
+      <p class="section-label">по версии отдыхающих</p>
+      <h2>Популярные направления</h2>
+
+      <div class="popular-tours">
+        @for (tour of popularTours; track tour.id) {
+          <article class="tour-card">
+            <img class="tour-card__image" [src]="tour.image" [alt]="tour.title">
+            <div class="tour-card__rating"><span aria-hidden="true">★</span> {{ tour.rating }}</div>
+            <div class="tour-card__info">
+              <div>
+                <h3>{{ tour.title }}</h3>
+                <p>{{ tour.description }}</p>
+              </div>
+              <span class="tour-card__price">{{ tour.price }} $</span>
+            </div>
+          </article>
+        }
+      </div>
+
+      <button class="section-button" type="button">Рейтинг направлений</button>
+    </div>
+  </section>
+
+  <section id="blog" class="blog-section">
+    <div class="container">
+      <p class="section-label">делимся впечатлениями</p>
+      <h2>Блог о путешествиях</h2>
+
+      <div class="blog-posts">
+        @for (post of blogPosts; track post.id) {
+          <article class="blog-card">
+            <img class="blog-card__image" [src]="post.image" [alt]="post.title">
+            <div class="blog-card__content">
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.description }}</p>
+              <div class="blog-card__footer">
+                <time datetime="2023-04-01">01/04/2023</time>
+                <button class="blog-card__link" type="button" (click)="messageService.addMessage('Статья пока недоступна', MessageType.Error)">читать статью</button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <button class="section-button" type="button">Другие материалы</button>
     </div>
   </section>
 }

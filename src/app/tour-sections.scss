@@ -1,11 +1,14 @@
 #guide,
-#program {
+#program,
+.popular-section,
+.blog-section {
   padding-block: clamp(48px, 7vw, 100px);
   color: #18121e;
   background: #fdfdfd;
 }
 
-#program {
+#program,
+.blog-section {
   background: #f3f5f4;
 }
 
@@ -30,7 +33,7 @@
   line-height: 1.2;
 }
 
-:is(#guide, #program) h2 {
+:is(#guide, #program, .popular-section, .blog-section) h2 {
   margin: 0 0 40px;
   font-size: clamp(26px, 3vw, 32px);
   line-height: 1.2;

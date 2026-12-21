@@ -1,0 +1,179 @@
+.popular-section,
+.blog-section {
+  text-align: center;
+}
+
+.popular-tours,
+.blog-posts {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 50px;
+  text-align: left;
+}
+
+.popular-tours {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tour-card {
+  position: relative;
+  aspect-ratio: 380 / 500;
+  overflow: hidden;
+  border-radius: 32px;
+  color: #fdfdfd;
+}
+
+.tour-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tour-card__rating {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  padding: 4px 8px;
+  border-radius: 4px 0 0 4px;
+  background: #fdfdfd66;
+  backdrop-filter: blur(4px);
+  color: #1a3e3e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tour-card__rating span {
+  color: #f2be22;
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+.tour-card__info {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px clamp(12px, 2vw, 32px);
+  background: #ffffff33;
+  backdrop-filter: blur(6px);
+}
+
+.tour-card__info h3 {
+  margin: 0;
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1.2;
+}
+
+.tour-card__info p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.tour-card__price {
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: #ffffff4d;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.blog-posts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 24px;
+}
+
+.blog-card {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  gap: 24px;
+  min-height: 312px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #fdfdfd;
+}
+
+.blog-card__image {
+  width: 100%;
+  height: 280px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.blog-card__content {
+  display: flex;
+  flex-direction: column;
+  padding-block: 16px;
+}
+
+.blog-card h3 {
+  margin: 0 0 24px;
+  font-size: 24px;
+  line-height: 1.33;
+}
+
+.blog-card:hover h3 {
+  color: #1a3e3e;
+  text-decoration: underline;
+}
+
+.blog-card p {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.blog-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.blog-card__footer time {
+  color: #f2be22;
+}
+
+.blog-card__link {
+  padding: 0;
+  background: transparent;
+  color: #1a3e3e;
+}
+
+.blog-card__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+  .popular-tours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blog-posts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .popular-tours {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .blog-card__content {
+    padding-block: 0;
+  }
+}
