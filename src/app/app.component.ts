@@ -1,23 +1,19 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { isColor } from '../enums/Color';
-import { MessageType } from '../enums/MessageType';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
+import { MessageComponent } from './components/message/message.component';
 import { LocalStorageService } from './local-storage.service';
-import { MessageService } from './message.service';
 import './training';
 
 @Component({
-  imports: [HeaderComponent, FooterComponent, RouterOutlet, NgTemplateOutlet],
+  imports: [HeaderComponent, FooterComponent, RouterOutlet, MessageComponent],
   selector: 'app-root',
-  styleUrls: ['./app.component.scss', './toast.scss'],
+  styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnDestroy {
-  protected readonly messageService = inject(MessageService);
-  protected readonly MessageType = MessageType;
   protected readonly isLoading = signal(true);
 
   private readonly loadingTimeoutId: ReturnType<typeof setTimeout>;

@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MessageType } from '../../../enums/MessageType';
 import { MessageService } from '../../message.service';
 
 @Component({
@@ -11,7 +10,6 @@ import { MessageService } from '../../message.service';
 })
 export class HomeComponent {
   protected readonly messageService = inject(MessageService);
-  protected readonly MessageType = MessageType;
   protected location = '';
   protected tourDate = '';
   protected participants = '';

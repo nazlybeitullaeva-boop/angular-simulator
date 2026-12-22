@@ -1,19 +1,4 @@
-<ng-template #messageTemplate let-message="message">
-  <div class="toast" [attr.role]="message.type === MessageType.Error || message.type === MessageType.Warn ? 'alert' : 'status'">
-    <span class="toast__icon" aria-hidden="true">✉</span>
-    <div class="toast__content">
-      <strong>{{ message.type }}</strong>
-      <p>{{ message.text }}</p>
-    </div>
-    <button class="toast__close" type="button" aria-label="Закрыть уведомление" (click)="messageService.closeMessage(message.id)">×</button>
-  </div>
-</ng-template>
-
-<div class="toast-list">
-  @for (message of messageService.allMessages; track message.id) {
-    <ng-container *ngTemplateOutlet="messageTemplate; context: { message: message }"></ng-container>
-  }
-</div>
+<app-message />
 
 @if (isLoading()) {
   <div class="page-loader" role="status" aria-label="Загрузка страницы">

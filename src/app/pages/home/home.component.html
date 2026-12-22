@@ -26,7 +26,7 @@
         </select>
         <small id="participants-hint">выберите из списка</small>
       </div>
-      <button class="search-button" type="button" [disabled]="isSearchDisabled()" (click)="messageService.addMessage('Параметры тура заполнены', MessageType.Success)">Найти программу</button>
+      <button class="search-button" type="button" [disabled]="isSearchDisabled()" (click)="messageService.showSuccess('Параметры тура заполнены')">Найти программу</button>
     </form>
     <div class="live-input">
       <input id="liveText" name="liveText" type="text" [(ngModel)]="liveText" placeholder="Введите текст" aria-label="Введите текст">
@@ -71,7 +71,7 @@
         }
       </ul>
 
-      <button class="section-button" type="button" (click)="messageService.addMessage('Выберите параметры тура, чтобы узнать стоимость', MessageType.Warn)">Стоимость программ</button>
+      <button class="section-button" type="button" (click)="messageService.showWarn('Выберите параметры тура, чтобы узнать стоимость')">Стоимость программ</button>
     </div>
 
     <div class="program-photos">
@@ -121,7 +121,7 @@
             <p>{{ post.description }}</p>
             <div class="blog-card__footer">
               <time datetime="2023-04-01">01/04/2023</time>
-              <button class="blog-card__link" type="button" (click)="messageService.addMessage('Статья пока недоступна', MessageType.Error)">читать статью</button>
+              <button class="blog-card__link" type="button" (click)="messageService.showError('Статья пока недоступна')">читать статью</button>
             </div>
           </div>
         </article>

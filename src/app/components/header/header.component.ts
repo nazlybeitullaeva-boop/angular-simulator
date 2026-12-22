@@ -1,7 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MessageType } from '../../../enums/MessageType';
 import { MessageService } from '../../message.service';
 
 @Component({
@@ -12,7 +11,6 @@ import { MessageService } from '../../message.service';
 })
 export class HeaderComponent implements OnDestroy {
   protected readonly messageService = inject(MessageService);
-  protected readonly MessageType = MessageType;
   protected readonly companyName = 'РУМТИБЕТ';
   protected readonly currentTime = signal(new Date());
   protected clickCount = 0;

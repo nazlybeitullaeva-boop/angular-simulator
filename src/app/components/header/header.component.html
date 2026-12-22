@@ -6,7 +6,7 @@
       <a routerLink="/users">Пользователи</a>
     </nav>
     <div class="header-actions">
-      <button class="consultation" type="button" (click)="messageService.addMessage('Вы выбрали консультацию', MessageType.Info)">Консультация</button>
+      <button class="consultation" type="button" (click)="messageService.showInfo('Вы выбрали консультацию')">Консультация</button>
       <div class="header-tools">
         @if (showTimer) {
           <time class="header-time" [attr.datetime]="currentTime().toISOString()">
