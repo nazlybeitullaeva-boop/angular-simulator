@@ -1,0 +1,144 @@
+:host {
+  display: block;
+}
+
+.hero {
+  display: grid;
+  align-items: end;
+  min-height: max(540px, calc(min(100svh, 985px) - 120px));
+  padding-block: 80px clamp(36px, 8.2vh, 82px);
+  background: #304c58 url('/mountain-ridges.jpg') center / cover no-repeat;
+}
+
+h1 {
+  max-width: 1080px;
+  margin: 0 0 41px;
+  font-size: clamp(26px, 3.3vw, 50px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tour-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(156px, 213px);
+  align-items: start;
+  gap: 24px;
+  padding: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 42px);
+  border-radius: 8px;
+  background: #ffffff33;
+  backdrop-filter: blur(7px);
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+select,
+.date-field {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1px solid #fdfdfda6;
+  border-radius: 7px;
+  color: inherit;
+  background: transparent;
+  color-scheme: dark;
+}
+
+option {
+  background-color: #1c3038;
+}
+
+.date-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.date-field input {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.date-field input:invalid:not(:focus)::-webkit-datetime-edit {
+  color: transparent;
+}
+
+small {
+  padding-inline: 5px;
+  font-size: 13px;
+}
+
+.search-button {
+  min-height: 52px;
+  color: #fdfdfd;
+  background: #1a3e3e;
+}
+
+.search-button:disabled {
+  background-color: #b6c1be;
+  color: #53625e;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.live-input {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.live-input input {
+  width: min(270px, 100%);
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #fdfdfda6;
+  border-radius: 6px;
+  background-color: transparent;
+  color: inherit;
+}
+
+.live-input input::placeholder {
+  color: #fdfdfd;
+}
+
+.live-input output {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .tour-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .hero {
+    min-height: 0;
+    padding-top: 85px;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .tour-form {
+    grid-template-columns: 1fr;
+  }
+}

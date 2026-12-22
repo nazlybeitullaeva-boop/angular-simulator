@@ -26,13 +26,6 @@
   min-width: 0;
 }
 
-.section-label {
-  margin: 0 0 8px;
-  color: #f2be22;
-  font-size: 24px;
-  line-height: 1.2;
-}
-
 :is(#guide, #program, .popular-section, .blog-section) h2 {
   margin: 0 0 40px;
   font-size: clamp(26px, 3vw, 32px);
@@ -45,30 +38,6 @@
   margin: 0 0 40px;
   font-size: 18px;
   line-height: 1.5;
-}
-
-.section-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 12px 36px;
-  border: 0;
-  border-radius: 4px;
-  background: #1a3e3e;
-  color: #fdfdfd;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-.section-button:hover {
-  background: #45766a;
-}
-
-.section-button:focus-visible {
-  outline-color: #1a3e3e;
 }
 
 .guide-photos {
@@ -205,8 +174,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .advantage,
-  .program-photos img,
-  .section-button {
+  .program-photos img {
     transition: none;
   }
 }
