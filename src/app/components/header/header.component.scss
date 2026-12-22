@@ -1,0 +1,137 @@
+:host {
+  display: block;
+}
+
+.site-header {
+  background: #3a424eee;
+}
+
+.header-content,
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 26px);
+}
+
+.header-content {
+  min-height: 120px;
+  justify-content: space-between;
+}
+
+.brand,
+nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand {
+  display: grid;
+  justify-items: center;
+  width: 138px;
+  flex: 0 0 auto;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.31em;
+  white-space: nowrap;
+}
+
+.brand::before {
+  display: block;
+  width: 100%;
+  aspect-ratio: 105 / 23;
+  margin-bottom: 7px;
+  background: url('/mountain-mark.png') center / contain no-repeat;
+  content: '';
+}
+
+nav {
+  flex-wrap: wrap;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.consultation {
+  min-width: 158px;
+  background: #fdfdfd;
+  color: #1a3e3e;
+}
+
+.header-actions {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.header-time {
+  white-space: nowrap;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.header-toggle {
+  min-width: 126px;
+  padding: 6px 12px;
+  background-color: #fdfdfd;
+  color: #1a3e3e;
+  font-size: 13px;
+}
+
+.header-counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.header-counter button {
+  padding: 3px 11px;
+  background-color: #fdfdfd;
+  color: #1a3e3e;
+}
+
+.header-counter button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+@media (max-width: 1000px) {
+  .header-content {
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+
+  nav {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+
+@media (max-width: 540px) {
+  nav {
+    font-size: 14px;
+  }
+
+  .brand {
+    width: 108px;
+    font-size: 13px;
+  }
+
+  .consultation {
+    min-width: 0;
+    padding-inline: 14px;
+  }
+}

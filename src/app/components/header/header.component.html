@@ -1,0 +1,28 @@
+<header class="site-header" id="home">
+  <div class="container header-content">
+    <a class="brand" routerLink="/">{{ companyName }}</a>
+    <nav aria-label="Главное меню">
+      <a routerLink="/">Главная</a>
+      <a routerLink="/users">Пользователи</a>
+    </nav>
+    <div class="header-actions">
+      <button class="consultation" type="button" (click)="messageService.addMessage('Вы выбрали консультацию', MessageType.Info)">Консультация</button>
+      <div class="header-tools">
+        @if (showTimer) {
+          <time class="header-time" [attr.datetime]="currentTime().toISOString()">
+            {{ currentTime() | date: 'dd.MM.yyyy HH:mm:ss' }}
+          </time>
+        } @else {
+          <div class="header-counter">
+            <button type="button" aria-label="Увеличить счётчик" (click)="increment()">+</button>
+            <span>{{ clickCount }}</span>
+            <button type="button" aria-label="Уменьшить счётчик" (click)="decrement()" [disabled]="clickCount === 0">−</button>
+          </div>
+        }
+        <button class="header-toggle" type="button" (click)="toggleTimer()">
+          {{ showTimer ? 'Показать счётчик' : 'Показать дату' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
