@@ -55,6 +55,12 @@ nav a:hover {
   text-underline-offset: 4px;
 }
 
+nav a.active {
+  color: #f2be22;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .consultation {
   min-width: 158px;
   background: #fdfdfd;

@@ -2,8 +2,12 @@
   <div class="container header-content">
     <a class="brand" routerLink="/">{{ companyName }}</a>
     <nav aria-label="Главное меню">
-      <a routerLink="/">Главная</a>
-      <a routerLink="/users">Пользователи</a>
+      @for (item of navigation; track item.path) {
+        <a [routerLink]="item.path"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }"
+           ariaCurrentWhenActive="page">{{ item.title }}</a>
+      }
     </nav>
     <div class="header-actions">
       <button class="consultation" type="button" (click)="messageService.showInfo('Вы выбрали консультацию')">Консультация</button>
