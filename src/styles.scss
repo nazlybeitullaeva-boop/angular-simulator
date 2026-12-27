@@ -8,6 +8,10 @@ body {
   background-color: #1c3038;
 }
 
+html:has(app-loader .loader-overlay) {
+  overflow: hidden;
+}
+
 button, input, select {
   font: inherit;
 }

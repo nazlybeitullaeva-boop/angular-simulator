@@ -1,11 +1,11 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { MessageType } from '../../../enums/MessageType';
 import { MessageService } from '../../message.service';
 
 @Component({
   selector: 'app-message',
-  imports: [NgTemplateOutlet],
+  imports: [AsyncPipe, NgTemplateOutlet],
   templateUrl: './message.component.html',
   styleUrl: './message.component.scss',
 })

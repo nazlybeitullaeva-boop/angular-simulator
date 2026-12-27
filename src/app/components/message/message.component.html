@@ -10,7 +10,7 @@
 </ng-template>
 
 <div class="toast-list">
-  @for (message of messageService.allMessages; track message.id) {
+  @for (message of (messageService.messages$ | async); track message.id) {
     <ng-container *ngTemplateOutlet="messageTemplate; context: { message: message }"></ng-container>
   }
 </div>
