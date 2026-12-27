@@ -1,5 +1,39 @@
 <main class="route-page">
   <div class="container">
-    <h1>Пользователи</h1>
+    <h1>Список пользователей</h1>
+    <div class="user-grid">
+      @for (user of (users$ | async); track user.id) {
+        <article class="user-card">
+          <h2>{{ user.name }}</h2>
+          <p class="user-name">@{{ user.username }}</p>
+
+          <h3>Контакты</h3>
+          <dl>
+            <dt>Эл. почта</dt><dd>{{ user.email }}</dd>
+            <dt>Телефон</dt><dd>{{ user.phone }}</dd>
+            <dt>Веб-сайт</dt><dd>{{ user.website }}</dd>
+          </dl>
+
+          <h3>Адрес проживания</h3>
+          <dl>
+            <dt>Город</dt><dd>{{ user.address.city }}</dd>
+            <dt>Улица</dt><dd>{{ user.address.street }}</dd>
+            <dt>Офис</dt><dd>{{ user.address.suite }}</dd>
+            <dt>Индекс</dt><dd>{{ user.address.zipcode }}</dd>
+            <dt>Координаты</dt><dd>{{ user.address.geo.lat }}, {{ user.address.geo.lng }}</dd>
+          </dl>
+
+          <h3>Место работы</h3>
+          <dl>
+            <dt>Компания</dt><dd>{{ user.company.name }}</dd>
+            <dt>Миссия</dt><dd>{{ user.company.catchPhrase }}</dd>
+            <dt>Специализация</dt><dd>{{ user.company.bs }}</dd>
+            <dt>ID</dt><dd>{{ user.id }}</dd>
+          </dl>
+        </article>
+      } @empty {
+        <p>Нет пользователей для отображения.</p>
+      }
+    </div>
   </div>
 </main>

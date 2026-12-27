@@ -1,0 +1,58 @@
+.route-page {
+  min-height: calc(100svh - 120px);
+  padding-block: 48px;
+  background-color: #f3f5f4;
+}
+
+h1 {
+  text-align: center;
+  color: #1a3e3e;
+}
+
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.user-card {
+  padding: 24px;
+  border-top: 4px solid #d4a373;
+  background-color: #fff;
+  box-shadow: 0 3px 12px rgb(26 62 62 / 10%);
+  overflow-wrap: anywhere;
+}
+
+.user-card h2 {
+  margin: 0;
+  color: #1a3e3e;
+  font-size: 1.25rem;
+}
+
+.user-name {
+  margin: 0;
+  color: #875a31;
+}
+
+.user-card h3 {
+  margin: 18px 0 6px;
+  border-bottom: 1px solid #dce5e2;
+  color: #1a3e3e;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.user-card dl {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.user-card dd {
+  margin: 0;
+  color: #1a3e3e;
+  text-align: right;
+}

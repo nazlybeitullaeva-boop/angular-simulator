@@ -1,13 +1,17 @@
-<app-message />
+<app-loader />
 
-@if (isLoading()) {
-  <div class="page-loader" role="status" aria-label="Загрузка страницы">
-    <span class="loading-icon" aria-hidden="true"></span>
-  </div>
-} @else {
-  <app-header />
-  <div class="page-content">
-    <router-outlet />
-  </div>
-  <app-footer />
-}
+<div class="app-content" [attr.inert]="(isRequestLoading$ | async) ? '' : null">
+  <app-message />
+
+  @if (isLoading()) {
+    <div class="page-loader" role="status" aria-label="Загрузка страницы">
+      <span class="loading-icon" aria-hidden="true"></span>
+    </div>
+  } @else {
+    <app-header />
+    <div class="page-content">
+      <router-outlet />
+    </div>
+    <app-footer />
+  }
+</div>
