@@ -1,0 +1,124 @@
+<section class="user-create">
+  <h2>Создание пользователя</h2>
+  <form [formGroup]="userForm" (ngSubmit)="submit()">
+    <fieldset>
+      <legend>Основные данные</legend>
+      <div class="fields">
+        <label for="user-create-name">
+          Имя *
+          <input id="user-create-name" type="text" formControlName="name" required minlength="2" maxlength="100">
+          @if (userForm.controls.name.invalid && userForm.controls.name.touched) {
+            <span class="field-error">Обязательное поле. Минимум 2 символов. Максимум 100 символов.</span>
+          }
+        </label>
+        <label for="user-create-username">
+          Имя пользователя *
+          <input id="user-create-username" type="text" formControlName="username" required minlength="3" maxlength="30">
+          @if (userForm.controls.username.invalid && userForm.controls.username.touched) {
+            <span class="field-error">Обязательное поле. Минимум 3 символов. Максимум 30 символов.</span>
+          }
+        </label>
+        <label for="user-create-email">
+          Электронная почта *
+          <input id="user-create-email" type="email" formControlName="email" required maxlength="100">
+          @if (userForm.controls.email.invalid && userForm.controls.email.touched) {
+            <span class="field-error">Обязательное поле. Максимум 100 символов. Введите корректный email.</span>
+          }
+        </label>
+        <label for="user-create-phone">
+          Телефон *
+          <input id="user-create-phone" type="tel" formControlName="phone" required minlength="10" maxlength="25">
+          @if (userForm.controls.phone.invalid && userForm.controls.phone.touched) {
+            <span class="field-error">Обязательное поле. Минимум 10 символов. Максимум 25 символов.</span>
+          }
+        </label>
+        <label for="user-create-website">
+          Сайт
+          <input id="user-create-website" type="text" formControlName="website" maxlength="100">
+          @if (userForm.controls.website.invalid && userForm.controls.website.touched) {
+            <span class="field-error">Максимум 100 символов.</span>
+          }
+        </label>
+      </div>
+    </fieldset>
+    <fieldset formGroupName="address">
+      <legend>Адрес</legend>
+      <div class="fields">
+        <label for="user-create-address-city">
+          Город *
+          <input id="user-create-address-city" type="text" formControlName="city" required maxlength="50">
+          @if (userForm.controls.address.controls.city.invalid && userForm.controls.address.controls.city.touched) {
+            <span class="field-error">Обязательное поле. Максимум 50 символов.</span>
+          }
+        </label>
+        <label for="user-create-address-street">
+          Улица *
+          <input id="user-create-address-street" type="text" formControlName="street" required maxlength="100">
+          @if (userForm.controls.address.controls.street.invalid && userForm.controls.address.controls.street.touched) {
+            <span class="field-error">Обязательное поле. Максимум 100 символов.</span>
+          }
+        </label>
+        <label for="user-create-address-suite">
+          Квартира / офис
+          <input id="user-create-address-suite" type="text" formControlName="suite" maxlength="50">
+          @if (userForm.controls.address.controls.suite.invalid && userForm.controls.address.controls.suite.touched) {
+            <span class="field-error">Максимум 50 символов.</span>
+          }
+        </label>
+        <label for="user-create-address-zipcode">
+          Почтовый индекс *
+          <input id="user-create-address-zipcode" type="text" formControlName="zipcode" required minlength="5" maxlength="10">
+          @if (userForm.controls.address.controls.zipcode.invalid && userForm.controls.address.controls.zipcode.touched) {
+            <span class="field-error">Обязательное поле. Минимум 5 символов. Максимум 10 символов.</span>
+          }
+        </label>
+      </div>
+      <fieldset formGroupName="geo">
+        <legend>Координаты</legend>
+        <div class="fields">
+          <label for="user-create-address-geo-lat">
+            Широта *
+            <input id="user-create-address-geo-lat" type="text" formControlName="lat" required>
+            @if (userForm.controls.address.controls.geo.controls.lat.invalid && userForm.controls.address.controls.geo.controls.lat.touched) {
+              <span class="field-error">Обязательное поле.</span>
+            }
+          </label>
+          <label for="user-create-address-geo-lng">
+            Долгота *
+            <input id="user-create-address-geo-lng" type="text" formControlName="lng" required>
+            @if (userForm.controls.address.controls.geo.controls.lng.invalid && userForm.controls.address.controls.geo.controls.lng.touched) {
+              <span class="field-error">Обязательное поле.</span>
+            }
+          </label>
+        </div>
+      </fieldset>
+    </fieldset>
+    <fieldset formGroupName="company">
+      <legend>Компания</legend>
+      <div class="fields">
+        <label for="user-create-company-name">
+          Компания *
+          <input id="user-create-company-name" type="text" formControlName="name" required maxlength="50">
+          @if (userForm.controls.company.controls.name.invalid && userForm.controls.company.controls.name.touched) {
+            <span class="field-error">Обязательное поле. Максимум 50 символов.</span>
+          }
+        </label>
+        <label for="user-create-company-catchPhrase">
+          Слоган
+          <input id="user-create-company-catchPhrase" type="text" formControlName="catchPhrase" maxlength="200">
+          @if (userForm.controls.company.controls.catchPhrase.invalid && userForm.controls.company.controls.catchPhrase.touched) {
+            <span class="field-error">Максимум 200 символов.</span>
+          }
+        </label>
+        <label for="user-create-company-bs">
+          Сфера деятельности
+          <input id="user-create-company-bs" type="text" formControlName="bs" maxlength="100">
+          @if (userForm.controls.company.controls.bs.invalid && userForm.controls.company.controls.bs.touched) {
+            <span class="field-error">Максимум 100 символов.</span>
+          }
+        </label>
+      </div>
+    </fieldset>
+    <button id="user-create-submit" type="submit" [disabled]="userForm.invalid">Добавить пользователя</button>
+  </form>
+</section>
