@@ -1,3 +1,61 @@
+:root {
+  color-scheme: light;
+  --app-page-bg: #1c3038;
+  --app-surface: #fdfdfd;
+  --app-surface-alt: #f3f5f4;
+  --app-card: #fff;
+  --app-text: #18121e;
+  --app-heading: #1a3e3e;
+  --app-muted: #875a31;
+  --app-border: #dce5e2;
+  --app-input-border: #aebfba;
+  --app-button-bg: #1a3e3e;
+  --app-button-text: #fdfdfd;
+  --app-button-hover: #45766a;
+  --app-header-bg: #3a424eee;
+  --app-footer-bg: #1a3e3e;
+  --app-footer-bottom: #18121e;
+  --app-header-control-bg: #fdfdfd;
+  --app-header-control-text: #1a3e3e;
+  --app-danger: #b33a3a;
+  --app-hover: #e6ece9;
+  --app-guide-bg: #e5eeeb;
+  --app-guide-icon: #45766a;
+  --app-safety-bg: #e3e6ee;
+  --app-safety-icon: #6276aa;
+  --app-price-bg: #f2f1e4;
+  --app-price-icon: #f2be22;
+}
+
+.app-dark {
+  color-scheme: dark;
+  --app-page-bg: #10191d;
+  --app-surface: #182327;
+  --app-surface-alt: #111b20;
+  --app-card: #223037;
+  --app-text: #e9f0ee;
+  --app-heading: #b9e8d2;
+  --app-muted: #e0b68d;
+  --app-border: #394b50;
+  --app-input-border: #536b70;
+  --app-button-bg: #a7d9c1;
+  --app-button-text: #132d28;
+  --app-button-hover: #c1e8d4;
+  --app-header-bg: #111b20;
+  --app-footer-bg: #10191d;
+  --app-footer-bottom: #0c1317;
+  --app-header-control-bg: #32464a;
+  --app-header-control-text: #e9f0ee;
+  --app-danger: #ff9a9a;
+  --app-hover: #293d39;
+  --app-guide-bg: #26443c;
+  --app-guide-icon: #a7d9c1;
+  --app-safety-bg: #303e59;
+  --app-safety-icon: #b9c9f3;
+  --app-price-bg: #443c24;
+  --app-price-icon: #f2be22;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -5,7 +63,7 @@
 body {
   margin: 0;
   font-family: 'Nunito Sans', system-ui, sans-serif;
-  background-color: #1c3038;
+  background-color: var(--app-page-bg);
 }
 
 html:has(app-loader .loader-overlay) {
@@ -75,8 +133,8 @@ button:hover {
   padding: 12px 36px;
   border: 0;
   border-radius: 4px;
-  background: #1a3e3e;
-  color: #fdfdfd;
+  background: var(--app-button-bg);
+  color: var(--app-button-text);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -84,18 +142,18 @@ button:hover {
 }
 
 .section-button:hover {
-  background: #45766a;
+  background: var(--app-button-hover);
 }
 
 .section-button:focus-visible {
-  outline-color: #1a3e3e;
+  outline-color: var(--app-heading);
 }
 
 
 .route-page {
   padding-block: 80px;
-  color: #18121e;
-  background-color: #fdfdfd;
+  color: var(--app-text);
+  background-color: var(--app-surface);
 }
 
 .route-page h1 {

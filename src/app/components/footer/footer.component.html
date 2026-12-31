@@ -23,7 +23,11 @@
           <a href="mailto:info@domain.com">info@domain.com</a>
           <a href="tel:+71234567890">+7 (123) 456-78-90</a>
         </div>
-        <img class="footer-company__socials" src="/footer-socials.svg" alt="Telegram, ВКонтакте, Pinterest, Skype" width="176" height="32">
+        <div class="footer-company__socials" role="img" aria-label="Telegram, ВКонтакте, Pinterest, Skype">
+          @for (icon of socialIcons; track icon.iconName) {
+            <fa-icon [icon]="icon" aria-hidden="true" />
+          }
+        </div>
       </div>
 
       <div>

@@ -40,7 +40,7 @@
       <img src="/guide-mountain.jpg" alt="Горная вершина в облаках" class="guide-photos__item">
       <div class="guide-photos__foreground">
         <img src="/guide-cabin.jpg" alt="Горный домик в лесу" class="guide-photos__item">
-        <img src="/guide-play.svg" alt="" class="guide-photos__play">
+        <fa-icon [icon]="playIcon" class="guide-photos__play" aria-hidden="true" />
       </div>
     </div>
     <div class="guide-content">
@@ -62,7 +62,7 @@
       <ul class="advantages">
         @for (advantage of advantages; track advantage.id) {
           <li class="advantage">
-            <img [src]="advantage.icon" alt="" class="advantage__icon">
+            <fa-icon [icon]="advantage.icon" class="advantage__icon" aria-hidden="true" />
             <div>
               <h3>{{ advantage.title }}</h3>
               <p>{{ advantage.description }}</p>

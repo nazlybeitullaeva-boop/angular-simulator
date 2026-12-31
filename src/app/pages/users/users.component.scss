@@ -1,12 +1,12 @@
 .route-page {
   min-height: calc(100svh - 120px);
   padding-block: 48px;
-  background-color: #f3f5f4;
+  background-color: var(--app-surface-alt);
 }
 
 h1 {
   text-align: center;
-  color: #1a3e3e;
+  color: var(--app-heading);
 }
 
 .user-grid {

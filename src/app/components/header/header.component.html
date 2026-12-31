@@ -12,6 +12,23 @@
     <div class="header-actions">
       <button class="consultation" type="button" (click)="messageService.showInfo('Вы выбрали консультацию')">Консультация</button>
       <div class="header-tools">
+        @if (themeState$ | async; as state) {
+          <p-selectbutton
+            [options]="themeOptions"
+            [ngModel]="state.theme"
+            (ngModelChange)="onThemeChange($event)"
+            optionLabel="label"
+            optionValue="value"
+            [allowEmpty]="false"
+            size="small" />
+          <div class="theme-switch">
+            <fa-icon [icon]="state.colorMode === 'dark' ? moonIcon : sunIcon" aria-hidden="true" />
+            <p-toggleswitch
+              [ngModel]="state.colorMode === 'dark'"
+              (ngModelChange)="setDarkMode($event)"
+              ariaLabel="Тёмный режим" />
+          </div>
+        }
         @if (showTimer) {
           <time class="header-time" [attr.datetime]="currentTime().toISOString()">
             {{ currentTime() | date: 'dd.MM.yyyy HH:mm:ss' }}

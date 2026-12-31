@@ -1,26 +1,26 @@
 .user-card {
   padding: 24px;
   border-top: 4px solid #d4a373;
-  background-color: #fff;
+  background-color: var(--app-card);
   box-shadow: 0 3px 12px rgb(26 62 62 / 10%);
   overflow-wrap: anywhere;
 }
 
 .user-card h2 {
   margin: 0;
-  color: #1a3e3e;
+  color: var(--app-heading);
   font-size: 1.25rem;
 }
 
 .user-name {
   margin: 0;
-  color: #875a31;
+  color: var(--app-muted);
 }
 
 .user-card h3 {
   margin: 18px 0 6px;
-  border-bottom: 1px solid #dce5e2;
-  color: #1a3e3e;
+  border-bottom: 1px solid var(--app-border);
+  color: var(--app-heading);
   font-size: 0.875rem;
   text-transform: uppercase;
 }
@@ -35,7 +35,7 @@
 
 .user-card dd {
   margin: 0;
-  color: #1a3e3e;
+  color: var(--app-heading);
   text-align: right;
 }
 
@@ -43,8 +43,8 @@
   display: block;
   margin-top: 20px;
   padding: 8px 14px;
-  border: 1px solid #b33a3a;
-  background: #fff;
-  color: #b33a3a;
+  border: 1px solid var(--app-danger);
+  background: var(--app-card);
+  color: var(--app-danger);
   cursor: pointer;
 }

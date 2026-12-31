@@ -2,15 +2,16 @@
   display: grid;
   gap: 8px;
   margin-block: 24px;
-  color: #1a3e3e;
+  color: var(--app-heading);
 }
 
 input {
   width: 100%;
   padding: 12px 16px;
   box-sizing: border-box;
-  border: 1px solid #aebfba;
+  border: 1px solid var(--app-input-border);
   border-radius: 6px;
-  background: white;
+  background: var(--app-card);
+  color: var(--app-text);
   font: inherit;
 }
