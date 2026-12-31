@@ -95,7 +95,7 @@
   min-height: 312px;
   padding: 16px;
   border-radius: 10px;
-  background: #fdfdfd;
+  background: var(--app-card);
 }
 
 .blog-card__image {
@@ -118,7 +118,7 @@
 }
 
 .blog-card:hover h3 {
-  color: #1a3e3e;
+  color: var(--app-heading);
   text-decoration: underline;
 }
 
@@ -146,7 +146,7 @@
 .blog-card__link {
   padding: 0;
   background: transparent;
-  color: #1a3e3e;
+  color: var(--app-heading);
 }
 
 .blog-card__link:hover {

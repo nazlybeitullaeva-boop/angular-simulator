@@ -1,16 +1,16 @@
 .user-create {
   margin-block: 24px;
   padding: clamp(16px, 3vw, 28px);
-  background: #fff;
+  background: var(--app-card);
   border-top: 4px solid #d4a373;
-  color: #1a3e3e;
+  color: var(--app-heading);
 }
 h2 { margin-top: 0; }
 fieldset {
   min-width: 0;
   margin: 0 0 16px;
   padding: 16px;
-  border: 1px solid #dce5e2;
+  border: 1px solid var(--app-border);
 }
 legend { font-weight: 600; }
 .fields {
@@ -23,14 +23,16 @@ input {
   box-sizing: border-box;
   width: 100%;
   padding: 10px;
-  border: 1px solid #aebfba;
+  border: 1px solid var(--app-input-border);
+  background: var(--app-surface);
+  color: var(--app-text);
   font: inherit;
 }
-.field-error { color: #b33a3a; font-size: .8rem; }
+.field-error { color: var(--app-danger); font-size: .8rem; }
 button {
   padding: 10px 18px;
-  background: #1a3e3e;
-  color: #fff;
+  background: var(--app-button-bg);
+  color: var(--app-button-text);
   border: 0;
   cursor: pointer;
 }

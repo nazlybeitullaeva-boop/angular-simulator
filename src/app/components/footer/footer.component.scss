@@ -1,5 +1,5 @@
 .site-footer {
-  background: linear-gradient(to bottom, #fdfdfd 98px, #1a3e3e 98px);
+  background: linear-gradient(to bottom, var(--app-surface) 98px, var(--app-footer-bg) 98px);
   color: #fdfdfd;
 }
 
@@ -9,9 +9,9 @@
   gap: clamp(24px, 5vw, 64px);
   padding: 40px clamp(24px, 6vw, 100px);
   border-radius: 6px;
-  background: #fdfdfd;
+  background: var(--app-surface);
   box-shadow: 0 0 15px #18121e1a;
-  color: #18121e;
+  color: var(--app-text);
 }
 
 .newsletter .section-label {
@@ -43,8 +43,8 @@
   padding: 12px 16px;
   border: 0;
   border-radius: 4px;
-  background: #f3f5f4;
-  color: #18121e;
+  background: var(--app-surface-alt);
+  color: var(--app-text);
   font-size: 14px;
 }
 
@@ -94,8 +94,12 @@
 }
 
 .footer-company__socials {
-  display: block;
-  max-width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 28px;
+  line-height: 32px;
 }
 
 .footer-links {
@@ -120,7 +124,7 @@
 }
 
 .footer-bottom {
-  background-color: #18121e;
+  background-color: var(--app-footer-bottom);
 }
 
 .footer-bottom__content {

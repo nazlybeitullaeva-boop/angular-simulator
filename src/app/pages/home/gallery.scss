@@ -1,7 +1,7 @@
 .gallery-section {
   padding-block: clamp(48px, 7vw, 100px);
-  background-color: #fdfdfd;
-  color: #18121e;
+  background-color: var(--app-surface);
+  color: var(--app-text);
   text-align: center;
 }
 

@@ -1,10 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faCompass } from '@fortawesome/free-regular-svg-icons';
+import { faPlay, faShieldHalved, faTags } from '@fortawesome/free-solid-svg-icons';
 import { MessageService } from '../../message.service';
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule],
+  imports: [FormsModule, FontAwesomeModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss', './tour-sections.scss', './travel-cards.scss', './gallery.scss'],
 })
@@ -14,6 +17,7 @@ export class HomeComponent {
   protected tourDate = '';
   protected participants = '';
   protected liveText = '';
+  protected readonly playIcon = faPlay;
 
 
   protected readonly advantages = [
@@ -21,19 +25,19 @@ export class HomeComponent {
       id: 1,
       title: 'Опытный гид',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-      icon: '/advantage-guide.svg',
+      icon: faCompass,
     },
     {
       id: 2,
       title: 'Безопасный поход',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-      icon: '/advantage-safety.svg',
+      icon: faShieldHalved,
     },
     {
       id: 3,
       title: 'Лояльные цены',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-      icon: '/advantage-price.svg',
+      icon: faTags,
     },
   ];
 

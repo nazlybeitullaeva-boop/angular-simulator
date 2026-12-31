@@ -3,7 +3,7 @@
 }
 
 .site-header {
-  background: #3a424eee;
+  background: var(--app-header-bg);
 }
 
 .header-content,
@@ -63,8 +63,8 @@ nav a.active {
 
 .consultation {
   min-width: 158px;
-  background: #fdfdfd;
-  color: #1a3e3e;
+  background: var(--app-header-control-bg);
+  color: var(--app-header-control-text);
 }
 
 .header-actions {
@@ -87,11 +87,19 @@ nav a.active {
   gap: 8px;
 }
 
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #f2be22;
+}
+
 .header-toggle {
   min-width: 126px;
   padding: 6px 12px;
-  background-color: #fdfdfd;
-  color: #1a3e3e;
+  background-color: var(--app-header-control-bg);
+  color: var(--app-header-control-text);
   font-size: 13px;
 }
 
@@ -104,8 +112,8 @@ nav a.active {
 
 .header-counter button {
   padding: 3px 11px;
-  background-color: #fdfdfd;
-  color: #1a3e3e;
+  background-color: var(--app-header-control-bg);
+  color: var(--app-header-control-text);
 }
 
 .header-counter button:disabled {
